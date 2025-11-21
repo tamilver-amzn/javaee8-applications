@@ -5,6 +5,7 @@
  */
 package com.acme.acmepools.entity;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import javax.persistence.Basic;
@@ -31,6 +32,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQuery(name = "ColumnModel.findByColumnLabel", query = "SELECT c FROM ColumnModel c WHERE c.columnLabel = :columnLabel")
 public class ColumnModel implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     @Id
     // Uncomment if using Apache Derby 10.6+

@@ -57,7 +57,7 @@ public class JobController implements Serializable {
     
     public void findByCustomer(Customer customer){
         List<PoolCustomer> poolCustomerObjects = poolCustomerFacade.findByCustomerId(customer);
-        jobsByCustomer = new ArrayList();
+        jobsByCustomer = new ArrayList<>();
         for(PoolCustomer pCust:poolCustomerObjects){
             List<Job> customerJobs = ejbFacade.findByCustomer(pCust);
             jobsByCustomer.addAll(customerJobs);
@@ -209,8 +209,7 @@ public class JobController implements Serializable {
             if (object == null) {
                 return null;
             }
-            if (object instanceof Job) {
-                Job o = (Job) object;
+            if (object instanceof Job o) {
                 return getStringKey(o.getId());
             } else {
                 Logger.getLogger(this.getClass().getName()).log(Level.SEVERE, "object {0} is of type {1}; expected type: {2}", new Object[]{object, object.getClass().getName(), Job.class.getName()});

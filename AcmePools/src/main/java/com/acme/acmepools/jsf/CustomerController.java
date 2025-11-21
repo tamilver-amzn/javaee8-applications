@@ -163,8 +163,7 @@ public class CustomerController implements Serializable {
             if (object == null) {
                 return null;
             }
-            if (object instanceof Customer) {
-                Customer o = (Customer) object;
+            if (object instanceof Customer o) {
                 return getStringKey(o.getCustomerId());
             } else {
 

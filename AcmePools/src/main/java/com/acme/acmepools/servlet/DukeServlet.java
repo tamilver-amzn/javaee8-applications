@@ -35,7 +35,7 @@ public class DukeServlet extends HttpServlet {
 //                    .addHeader("content-type", "image/gif")
 //                    .push();
         }
-        try (PrintWriter respWriter = resp.getWriter();) {
+        try (PrintWriter respWriter = resp.getWriter()) {
             respWriter.write("<html>"
                     + "<img src='resources/images/dukewaving.gif'>"
                     + "</html>");

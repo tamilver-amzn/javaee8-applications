@@ -5,6 +5,7 @@
  */
 package com.acme.acmepools.entity;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -43,6 +44,7 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQuery(name = "Customer.findByCreditLimit", query = "SELECT c FROM Customer c WHERE c.creditLimit = :creditLimit")
 public class Customer implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)

@@ -5,6 +5,7 @@
  */
 package com.acme.acmepools.entity;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collection;
 import javax.persistence.Basic;
@@ -34,6 +35,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQuery(name = "PoolCustomer.findById", query = "SELECT p FROM PoolCustomer p WHERE p.id = :id")
 public class PoolCustomer implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     @Id
     // Uncomment if using Apache Derby 10.6+
