@@ -6,6 +6,7 @@
 
 package com.acme.acmepools.entity;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -38,6 +39,7 @@ import lombok.Data;
     @NamedQuery(name = "Job.findByCost", query = "SELECT j FROM Job j WHERE j.cost = :cost")})
 public class Job implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     @Id
     // Uncomment if using Apache Derby 10.6+

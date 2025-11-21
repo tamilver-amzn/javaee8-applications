@@ -166,8 +166,7 @@ public class PoolController implements Serializable {
             if (object == null) {
                 return null;
             }
-            if (object instanceof Pool) {
-                Pool o = (Pool) object;
+            if (object instanceof Pool o) {
                 return getStringKey(o.getId());
             } else {
                 Logger.getLogger(this.getClass().getName()).log(Level.SEVERE, "object {0} is of type {1}; expected type: {2}", new Object[]{object, object.getClass().getName(), Pool.class.getName()});

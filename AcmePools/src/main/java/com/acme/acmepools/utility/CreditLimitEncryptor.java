@@ -7,10 +7,9 @@ package com.acme.acmepools.utility;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.util.Base64;
 import javax.enterprise.context.RequestScoped;
 import javax.inject.Named;
-import sun.misc.BASE64Decoder;
-import sun.misc.BASE64Encoder;
 
 /**
  *
@@ -20,12 +19,12 @@ import sun.misc.BASE64Encoder;
 @RequestScoped
 public class CreditLimitEncryptor {
     public static final String DEFAULT_ENCODING = "UTF-8"; 
-    static BASE64Encoder enc = new BASE64Encoder();
-    static BASE64Decoder dec = new BASE64Decoder();
+    static Base64.Encoder enc = Base64.getEncoder();
+    static Base64.Decoder dec = Base64.getDecoder();
 
     public String base64encode(String text) {
         try {
-            return enc.encode(text.getBytes(DEFAULT_ENCODING));
+            return enc.encodeToString(text.getBytes(DEFAULT_ENCODING));
         } catch (UnsupportedEncodingException e) {
             return null;
         }
@@ -33,7 +32,7 @@ public class CreditLimitEncryptor {
 
     public String base64decode(String text) {
         try {
-            return new String(dec.decodeBuffer(text), DEFAULT_ENCODING);
+            return new String(dec.decode(text), DEFAULT_ENCODING);
         } catch (IOException e) {
             return null;
         }

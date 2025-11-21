@@ -5,6 +5,7 @@
  */
 package com.acme.acmepools.entity;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collection;
 import javax.persistence.Basic;
@@ -36,6 +37,7 @@ import lombok.Data;
 @NamedQuery(name = "MicroMarket.findByAreaWidth", query = "SELECT m FROM MicroMarket m WHERE m.areaWidth = :areaWidth")
 public class MicroMarket implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)

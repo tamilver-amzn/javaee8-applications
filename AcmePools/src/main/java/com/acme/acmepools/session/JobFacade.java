@@ -37,7 +37,7 @@ public class JobFacade extends AbstractFacade<Job> {
     
     public List<Job> findByCustomer(PoolCustomer customer){
         Stream<Job> jobList =  em.createQuery("select object(o) from Job o " +
-                "where o.customerId = :customer")
+                "where o.customerId = :customer", Job.class)
                 .setParameter("customer", customer).getResultStream();
         // Log the retrieved jobs for some other processing.  Commented out because it is only possible to perform
         //  one opertation on the stream.
@@ -54,7 +54,7 @@ public class JobFacade extends AbstractFacade<Job> {
      */
     public List<Job> findByCustPoolShape(String poolShape){
         System.out.println("Finding " + poolShape + " shaped pools...");
-        Stream<Job> jobstream = em.createQuery("select object(o) from Job o").getResultStream();
+        Stream<Job> jobstream = em.createQuery("select object(o) from Job o", Job.class).getResultStream();
        
         return jobstream.filter(
                     c -> poolShape.equals(c.getCustomerId().getPoolId().getShape()))

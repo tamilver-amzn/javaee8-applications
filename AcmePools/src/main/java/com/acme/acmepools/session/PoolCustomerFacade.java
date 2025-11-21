@@ -38,7 +38,7 @@ public class PoolCustomerFacade extends AbstractFacade<PoolCustomer> {
      */
     public List<PoolCustomer> findByCustomerId(Customer customer){
         return  em.createQuery("select object(o) from PoolCustomer o " +
-                "where o.customerId = :customerId")
+                "where o.customerId = :customerId", PoolCustomer.class)
                 .setParameter("customerId", customer)
                 .getResultList();
     }

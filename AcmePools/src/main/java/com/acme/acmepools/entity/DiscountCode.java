@@ -5,6 +5,7 @@
  */
 package com.acme.acmepools.entity;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -36,6 +37,7 @@ import lombok.Data;
 @NamedQuery(name = "DiscountCode.findByRate", query = "SELECT d FROM DiscountCode d WHERE d.rate = :rate")
 public class DiscountCode implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
